@@ -72,10 +72,29 @@
     font:400 clamp(16px,1.22vw,20px)/1.4 var(--font-sans,'Manrope',sans-serif);
     letter-spacing:.16em;white-space:nowrap;color:#172C25;
   }
-  /* Both the clip and SVG stroke are derived from identical riverY points. */
+  /* Fade the portrait into the paper before the river, avoiding the previous
+     hard polygon edge. The fade is measured against the hero stage height. */
   .bella-hero__portrait-layer{
     position:absolute;inset:0;z-index:4;
     pointer-events:none;
+    -webkit-mask-image:linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 86%,
+      rgba(0,0,0,.94) 89%,
+      rgba(0,0,0,.54) 93%,
+      rgba(0,0,0,.13) 97%,
+      transparent 99%
+    );
+    mask-image:linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 86%,
+      rgba(0,0,0,.94) 89%,
+      rgba(0,0,0,.54) 93%,
+      rgba(0,0,0,.13) 97%,
+      transparent 99%
+    );
   }
   .bella-hero__portrait{
     position:absolute;right:12%;bottom:0;
@@ -84,11 +103,12 @@
   }
   .bella-hero__side{
     position:absolute;right:3.4%;top:45%;z-index:5;
-    display:flex;flex-direction:column;align-items:center;gap:17px;
-    font:400 21px/1.2 var(--font-sans,'Manrope',sans-serif);
+    display:flex;flex-direction:column;align-items:center;gap:18px;
+    font:400 clamp(23px,1.6vw,25px)/1.2 var(--font-sans,'Manrope',sans-serif);
     letter-spacing:.02em;color:#172C25;pointer-events:none;
   }
-  .bella-hero__side i{height:64px;border-left:1.5px solid currentColor}
+  .bella-hero__side i{height:68px;border-left:1.5px solid currentColor}
+  /* The river and its caption share one positioning context at every zoom. */
   .bella-hero__river{
     position:absolute;left:0;right:0;bottom:0;z-index:6;
     display:block;width:100%;height:auto;
@@ -98,10 +118,11 @@
     display:block;width:100%;height:auto;max-width:none;
   }
   .bella-hero__river-caption{
-    position:absolute;z-index:7;right:4%;bottom:2.2%;
-    font:300 12px/1 var(--font-sans,'Manrope',sans-serif);
+    position:absolute;z-index:1;right:4%;bottom:3px;
+    font:400 12px/1 var(--font-sans,'Manrope',sans-serif);
     letter-spacing:.02em;color:#172C25;
-    transform:rotate(-8deg);pointer-events:none;
+    transform:rotate(-8deg);transform-origin:center;
+    pointer-events:none;white-space:nowrap;
   }
 }
 @media(min-width:701px) and (max-width:1100px){
