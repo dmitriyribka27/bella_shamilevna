@@ -31,10 +31,10 @@ const pse = lang === 'ru' ? 'ПСЭ' : 'PSE';
     <div class="bella-hero__side" aria-label={pse + ' — ' + soul}>
       <span>{pse}</span><i aria-hidden="true"></i><span>{soul}</span>
     </div>
-    <div class="bella-hero__river">
+    <div class="bella-hero__river" aria-hidden="true">
       <img src="/assets/home-redesign/river-desktop-v3.png"
-        width="2172" height="78" alt="" aria-hidden="true" decoding="async"/>
-      <span class="bella-hero__river-caption">{river}</span>
+        width="2172" height="78" alt="" decoding="async"/>
     </div>
   </div>
+  <span class="bella-hero__river-caption">{river}</span>
 </section>
