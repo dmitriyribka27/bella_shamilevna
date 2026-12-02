@@ -117,9 +117,12 @@
   .bella-hero__river img{
     display:block;width:100%;height:auto;max-width:none;
   }
+  /* The caption follows the river in document flow, outside the stage's
+     overflow clipping. The fixed 1536px composition stays unchanged. */
   .bella-hero__river-caption{
-    position:absolute;z-index:1;right:4%;bottom:3px;
-    font:400 12px/1 var(--font-sans,'Manrope',sans-serif);
+    position:relative;display:block;width:max-content;
+    margin:9px 4% 0 auto;
+    font:400 12px/1.4 var(--font-sans,'Manrope',sans-serif);
     letter-spacing:.02em;color:#172C25;
     transform:rotate(-8deg);transform-origin:center;
     pointer-events:none;white-space:nowrap;
