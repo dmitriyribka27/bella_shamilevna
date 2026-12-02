@@ -688,3 +688,20 @@ button:not(:disabled):focus-visible,
 /* Gentle gold text selection throughout the public website. */
 ::selection{background:#e8d5a3;color:#201c16}
 ::-moz-selection{background:#e8d5a3;color:#201c16}
+
+/* Full-viewport desktop header backdrop.
+   The 1536px desktop content is scaled through body zoom, while the root
+   pseudo-element belongs to the unscaled viewport. Header links/positions
+   and the fixed rays remain untouched. */
+@media (min-width:701px){
+  html::before{
+    content:"";
+    position:fixed;
+    top:0;left:0;right:0;
+    width:100%;
+    height:calc(67px * var(--bella-desktop-fit, 1));
+    background:var(--paper);
+    z-index:90;
+    pointer-events:none;
+  }
+}
